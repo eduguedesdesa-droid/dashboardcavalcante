@@ -1,0 +1,3644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Equipe Petrolina - Novembro 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-card-hover: #22222e;
+            --accent-orange: #ff6b35;
+            --accent-orange-light: #ff8c5a;
+            --accent-blue: #4ecdc4;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-yellow: #fbbf24;
+            --accent-red: #ef4444;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border-color: #27272a;
+            --gradient-orange: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            --gradient-blue: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            --gradient-purple: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            --shadow-glow: 0 0 40px rgba(255, 107, 53, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(78, 205, 196, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-left .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .periodo-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-orange);
+            display: inline-block;
+        }
+
+        .mes-ano-selector {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-orange);
+            padding: 0.75rem 2.5rem 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-orange);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ff6b35' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .mes-ano-selector:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .mes-ano-selector:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+
+        .mes-ano-selector option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 0.5rem;
+        }
+
+        .equipe-selector {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-blue);
+            padding: 0.75rem 2.5rem 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234ecdc4' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .equipe-selector:hover {
+            background-color: rgba(78, 205, 196, 0.1);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.2);
+        }
+
+        .equipe-selector:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+
+        .equipe-selector option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 0.5rem;
+        }
+
+        /* Meta Section */
+        .meta-section {
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .full-width-meta {
+            width: 100%;
+        }
+
+        /* Top 3 Section */
+        .top-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .top-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .meta-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-orange);
+        }
+
+        .meta-card.team-meta::before {
+            background: var(--gradient-blue);
+        }
+
+        .meta-card.top-card::before {
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+        }
+
+        .top-ranking {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .top-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .top-item:hover {
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .top-position {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .top-position.gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #1a1a24;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+        }
+
+        .top-position.silver {
+            background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+            color: #1a1a24;
+            box-shadow: 0 2px 8px rgba(156, 163, 175, 0.3);
+        }
+
+        .top-position.bronze {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            color: #1a1a24;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+        }
+
+        .top-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .top-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .top-metric {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .meta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .meta-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .meta-values {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .meta-atual {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent-green);
+        }
+
+        .meta-total {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .meta-progress-container {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .meta-progress-bar {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+
+        .meta-progress-bar.high { background: var(--gradient-blue); }
+        .meta-progress-bar.medium { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+        .meta-progress-bar.low { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+        .meta-percent {
+            text-align: right;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .meta-percent.high { color: var(--accent-blue); }
+        .meta-percent.medium { color: var(--accent-yellow); }
+        .meta-percent.low { color: var(--accent-red); }
+
+        /* Individual Metas Grid */
+        .metas-individuais {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .metas-individuais {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .meta-individual-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .meta-individual-card .name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .meta-individual-card .avatar-small {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .meta-individual-card .producao {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-individual-card .mini-progress {
+            background: var(--bg-card);
+            border-radius: 4px;
+            height: 6px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-individual-card .mini-progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .meta-individual-card .percent {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .multi-select-container {
+            position: relative;
+            z-index: 1000;
+        }
+
+        .multi-select-trigger {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .multi-select-trigger:hover {
+            border-color: var(--accent-orange);
+        }
+
+        .multi-select-trigger.active {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .multi-select-trigger .selected-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .multi-select-trigger .arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .multi-select-trigger.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .multi-select-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem;
+            z-index: 9999;
+            display: none;
+            max-height: 250px;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .multi-select-dropdown.show {
+            display: block;
+        }
+
+        .multi-select-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .multi-select-option:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .multi-select-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-orange);
+            cursor: pointer;
+        }
+
+        .multi-select-option label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--text-primary);
+        }
+
+        .select-all-divider {
+            border-bottom: 1px solid var(--border-color);
+            margin: 0.5rem 0;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-orange);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-orange);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .kpi-card:hover::before {
+            opacity: 1;
+        }
+
+        .kpi-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .kpi-card .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'Space Mono', monospace;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .kpi-card .value.currency {
+            font-size: 1.25rem;
+            color: var(--accent-green);
+        }
+
+        .kpi-card .percent {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        thead th {
+            text-align: left;
+            padding: 1rem 0.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .vendedor-name {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .vendedor-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .avatar-beatriz { background: var(--gradient-orange); }
+        .avatar-rafael { background: var(--gradient-blue); }
+        .avatar-isla { background: var(--gradient-purple); }
+        .avatar-julia { background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); }
+
+        .highlight-value {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .percent-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .percent-high { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+        .percent-medium { background: rgba(251, 191, 36, 0.15); color: var(--accent-yellow); }
+        .percent-low { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+        /* Charts Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Full Width Card */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Funil Visual - Formato de Funil Real */
+        .funnel-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 1rem;
+            gap: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .funnel-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .funnel-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+            transition: all 0.3s ease;
+            min-height: 55px;
+            min-width: 120px;
+        }
+
+        .funnel-segment:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        .funnel-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            z-index: 1;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .funnel-label-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .funnel-value-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .funnel-percent-badge {
+            position: absolute;
+            right: -60px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: 'Space Mono', monospace;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .funnel-percent-badge {
+                position: relative;
+                right: auto;
+                margin-top: 0.25rem;
+            }
+            
+            .funnel-step {
+                flex-direction: column;
+            }
+            
+            .funnel-segment {
+                min-width: 100px;
+            }
+            
+            .funnel-label-text {
+                font-size: 0.75rem;
+            }
+            
+            .funnel-value-text {
+                font-size: 0.85rem;
+            }
+        }
+
+        .funnel-arrow {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid var(--border-color);
+            margin: 2px 0;
+            flex-shrink: 0;
+        }
+
+        /* Conversion rate indicators */
+        .conversion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        /* Comparativo de Vendedores */
+        .comparativo-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comparativo-indicador {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comparativo-label {
+            width: 120px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .comparativo-bars {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .comparativo-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .comparativo-vendedor {
+            width: 80px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .comparativo-bar-container {
+            flex: 1;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .comparativo-bar {
+            height: 100%;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.75rem;
+            transition: width 0.5s ease;
+        }
+
+        .comparativo-bar-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .comparativo-winner {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .comparativo-winner.is-winner {
+            color: #fbbf24;
+        }
+
+        .comparativo-winner.not-winner {
+            color: transparent;
+        }
+
+        .comparativo-resumo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .comparativo-resumo-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .comparativo-resumo-card.winner {
+            border-color: var(--accent-yellow);
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .comparativo-resumo-card .avatar-container {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            margin: 0 auto 0.75rem;
+        }
+
+        .comparativo-resumo-card .nome {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .comparativo-resumo-card .vitorias {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .comparativo-resumo-card .vitorias strong {
+            color: var(--accent-yellow);
+            font-size: 1.25rem;
+        }
+
+        .comparativo-resumo-card .badge-winner {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .conversion-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .conversion-item .rate {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent-blue);
+        }
+
+        .conversion-item .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Ranking */
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .ranking-item:hover {
+            background: var(--bg-card-hover);
+            transform: translateX(4px);
+        }
+
+        .ranking-position {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .ranking-position.gold { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #000; }
+        .ranking-position.silver { background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%); color: #fff; }
+        .ranking-position.bronze { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; }
+        .ranking-position.regular { background: var(--bg-card); color: var(--text-muted); }
+
+        .ranking-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ranking-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .ranking-details {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .ranking-value {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent-green);
+            white-space: nowrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-right {
+                text-align: left;
+            }
+
+            .header-left h1 {
+                font-size: 1.75rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .kpi-card .value {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header animate-in">
+            <div class="header-left">
+                <h1 id="tituloEquipe">Equipe Petrolina</h1>
+                <p class="subtitle">Dashboard de Performance • Consórcio</p>
+            </div>
+            <div class="header-right" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <select id="seletorEquipe" class="equipe-selector">
+                    <option value="geral">📊 Geral (Todas)</option>
+                    <option value="petrolina" selected>🏢 Equipe 1 - Petrolina</option>
+                    <option value="juazeiro">🏢 Equipe 2 - Juazeiro (Camila)</option>
+                    <option value="marcco">🏢 Equipe 3 - Marcco</option>
+                </select>
+                <select id="seletorMesAno" class="mes-ano-selector">
+                    <option value="anual">📊 Anual 2025</option>
+                    <option value="2025-01">Janeiro 2025</option>
+                    <option value="2025-02">Fevereiro 2025</option>
+                    <option value="2025-03">Março 2025</option>
+                    <option value="2025-04">Abril 2025</option>
+                    <option value="2025-05">Maio 2025</option>
+                    <option value="2025-06">Junho 2025</option>
+                    <option value="2025-07">Julho 2025</option>
+                    <option value="2025-08">Agosto 2025</option>
+                    <option value="2025-09">Setembro 2025</option>
+                    <option value="2025-10">Outubro 2025</option>
+                    <option value="2025-11" selected>Novembro 2025</option>
+                    <option value="2025-12">Dezembro 2025</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Meta Section -->
+        <div class="meta-section animate-in delay-1">
+            <div class="meta-card team-meta full-width-meta">
+                <div class="meta-header">
+                    <span class="meta-title">Meta da Equipe</span>
+                </div>
+                <div class="meta-values">
+                    <span class="meta-atual" id="metaAtualEquipe">R$ 1.176.091,07</span>
+                    <span class="meta-total" id="metaTotalEquipe">de R$ 1.500.000,00</span>
+                </div>
+                <div class="meta-progress-container">
+                    <div class="meta-progress-bar" id="metaProgressEquipe"></div>
+                </div>
+                <div class="meta-percent" id="metaPercentEquipe"></div>
+            </div>
+        </div>
+
+        <!-- Top 3 Section -->
+        <div class="top-section animate-in delay-1">
+            <div class="meta-card top-card">
+                <div class="meta-header">
+                    <span class="meta-title">🏆 Top 3 Vendas</span>
+                </div>
+                <div class="top-ranking" id="topVendas">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <div class="meta-card top-card">
+                <div class="meta-header">
+                    <span class="meta-title">⭐ Top 3 Performance</span>
+                </div>
+                <div class="top-ranking" id="topPerformance">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters animate-in delay-2">
+            <div class="filter-group">
+                <label>Período</label>
+                <div class="multi-select-container" id="periodoContainer">
+                    <div class="multi-select-trigger" id="periodoTrigger">
+                        <span class="selected-text">Mês Completo</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="periodoDropdown">
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_all" value="all" checked>
+                            <label for="periodo_all">Selecionar Todos</label>
+                        </div>
+                        <div class="select-all-divider"></div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_mensal" value="mensal" checked>
+                            <label for="periodo_mensal">Mês Completo</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_quinzena1" value="quinzena1">
+                            <label for="periodo_quinzena1">1ª Quinzena</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_quinzena2" value="quinzena2">
+                            <label for="periodo_quinzena2">2ª Quinzena</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_semana1" value="semana1">
+                            <label for="periodo_semana1">Semana 1</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_semana2" value="semana2">
+                            <label for="periodo_semana2">Semana 2</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_semana3" value="semana3">
+                            <label for="periodo_semana3">Semana 3</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="periodo_semana4" value="semana4">
+                            <label for="periodo_semana4">Semana 4</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Vendedor</label>
+                <div class="multi-select-container" id="vendedorContainer">
+                    <div class="multi-select-trigger" id="vendedorTrigger">
+                        <span class="selected-text">Todos os Vendedores</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="vendedorDropdown">
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="vendedor_all" value="all" checked>
+                            <label for="vendedor_all">Selecionar Todos</label>
+                        </div>
+                        <div class="select-all-divider"></div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="vendedor_beatriz" value="beatriz" checked>
+                            <label for="vendedor_beatriz">Beatriz</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="vendedor_rafael" value="rafael" checked>
+                            <label for="vendedor_rafael">Rafael</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="vendedor_isla" value="isla" checked>
+                            <label for="vendedor_isla">Isla</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="vendedor_julia" value="julia" checked>
+                            <label for="vendedor_julia">Julia</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Indicador</label>
+                <div class="multi-select-container" id="indicadorContainer">
+                    <div class="multi-select-trigger" id="indicadorTrigger">
+                        <span class="selected-text">Todos os Indicadores</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="indicadorDropdown">
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_all" value="all" checked>
+                            <label for="indicador_all">Selecionar Todos</label>
+                        </div>
+                        <div class="select-all-divider"></div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_anuncios" value="anuncios" checked>
+                            <label for="indicador_anuncios">Anúncios</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_numeros" value="numeros" checked>
+                            <label for="indicador_numeros">Números</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_discadas" value="discadas" checked>
+                            <label for="indicador_discadas">Discadas</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_atendidas" value="atendidas" checked>
+                            <label for="indicador_atendidas">Atendidas</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_agendamentos" value="agendamentos" checked>
+                            <label for="indicador_agendamentos">Agendamentos</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_visitas" value="visitas" checked>
+                            <label for="indicador_visitas">Visitas</label>
+                        </div>
+                        <div class="multi-select-option">
+                            <input type="checkbox" id="indicador_fechamentos" value="fechamentos" checked>
+                            <label for="indicador_fechamentos">Fechamentos</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid animate-in delay-2" id="kpiGrid">
+            <!-- KPIs serão preenchidos via JS -->
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Tabela Principal -->
+            <div class="card full-width animate-in delay-3">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Performance Individual</h2>
+                        <p class="card-subtitle" id="tableSubtitle">Dados do mês completo</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="mainTable">
+                        <thead>
+                            <tr id="tableHeader">
+                                <th>Vendedor</th>
+                                <th>Anúncios</th>
+                                <th>Números</th>
+                                <th>Discadas</th>
+                                <th>Atendidas</th>
+                                <th>Agendam.</th>
+                                <th>Visitas</th>
+                                <th>Fecham.</th>
+                                <th>Produção</th>
+                                <th>% Meta</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Dados serão preenchidos via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Funil de Conversão -->
+            <div class="card animate-in delay-4">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Funil de Conversão</h2>
+                        <p class="card-subtitle">Taxa de conversão entre etapas</p>
+                    </div>
+                </div>
+                <div class="funnel-container" id="funnelContainer">
+                    <!-- Funil será preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Taxas de Conversão -->
+            <div class="card animate-in delay-4">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Taxas de Aproveitamento</h2>
+                        <p class="card-subtitle">Conversões chave do funil</p>
+                    </div>
+                </div>
+                <div class="conversion-grid" id="conversionGrid">
+                    <!-- Taxas serão preenchidas via JS -->
+                </div>
+            </div>
+
+            <!-- Ranking por Produção -->
+            <div class="card animate-in delay-4">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Ranking por Produção</h2>
+                        <p class="card-subtitle">Valor total de vendas</p>
+                    </div>
+                </div>
+                <div id="rankingProducao">
+                    <!-- Ranking será preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Gráfico de Evolução Semanal -->
+            <div class="card animate-in delay-4">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Evolução Semanal</h2>
+                        <p class="card-subtitle">Comparativo entre semanas</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Performance por Vendedor (Gráfico) -->
+            <div class="card full-width animate-in delay-4">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Comparativo de Vendedores</h2>
+                        <p class="card-subtitle">Performance por indicador</p>
+                    </div>
+                </div>
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="vendedorChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Aproveitamento Individual -->
+            <div class="card full-width animate-in delay-4">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Aproveitamento Individual (%)</h2>
+                        <p class="card-subtitle">Taxas de conversão por vendedor</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="aproveitamentoTable">
+                        <thead>
+                            <tr>
+                                <th>Vendedor</th>
+                                <th>Núm/Anún</th>
+                                <th>Disc/Núm</th>
+                                <th>Atend/Disc</th>
+                                <th>Agend/Atend</th>
+                                <th>Visit/Agend</th>
+                                <th>Fech/Visit</th>
+                                <th>Fech/Anún</th>
+                            </tr>
+                        </thead>
+                        <tbody id="aproveitamentoBody">
+                            <!-- Dados serão preenchidos via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE UPLOAD DE PLANILHA -->
+            <div class="card full-width animate-in delay-4" style="margin-top: 2rem; border: 2px solid var(--accent-orange);">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title" style="color: var(--accent-orange);">📤 Importar Dados</h2>
+                        <p class="card-subtitle">Faça upload da planilha para atualizar o dashboard</p>
+                    </div>
+                </div>
+                
+                <!-- Configurações de Meta -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: flex-end;">
+                    <!-- Meta da Equipe -->
+                    <div style="flex: 1; min-width: 200px; padding: 1rem; background: var(--bg-secondary); border-radius: 12px;">
+                        <label style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem;">Meta da Equipe (R$)</label>
+                        <input type="number" id="inputMeta" value="1500000" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); padding: 12px 16px; border-radius: 8px; font-family: 'Space Mono', monospace; font-size: 1rem; width: 100%;">
+                    </div>
+                    
+                    <!-- Botão Atualizar Metas -->
+                    <div style="padding: 1rem;">
+                        <button id="btnAtualizarMetas" style="background: var(--gradient-blue); border: none; color: white; padding: 12px 24px; border-radius: 8px; font-family: 'Sora', sans-serif; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;">
+                            💾 Aplicar Meta
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Seletor de Equipe para Upload -->
+                <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(78, 205, 196, 0.1); border-radius: 12px; border: 1px solid rgba(78, 205, 196, 0.3);">
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <label style="font-size: 0.9rem; font-weight: 600; color: var(--accent-blue);">📁 Importar dados para:</label>
+                        <select id="selectEquipeUpload" style="background: var(--bg-card); border: 2px solid var(--accent-blue); color: var(--text-primary); padding: 10px 16px; border-radius: 8px; font-family: 'Sora', sans-serif; font-size: 0.9rem; cursor: pointer; min-width: 200px;">
+                            <option value="petrolina">🏢 Equipe 1 - Petrolina</option>
+                            <option value="juazeiro">🏢 Equipe 2 - Juazeiro (Camila)</option>
+                            <option value="marcco">🏢 Equipe 3 - Marcco</option>
+                        </select>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Selecione a equipe antes de fazer o upload</span>
+                    </div>
+                </div>
+                
+                <!-- Área de Upload -->
+                <div id="uploadArea" style="border: 2px dashed var(--border-color); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease; cursor: pointer; background: var(--bg-secondary);">
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">
+                        Arraste a planilha aqui ou clique para selecionar
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">
+                        Formatos aceitos: .xlsx, .xls, .csv
+                    </div>
+                </div>
+                
+                <!-- Status do Upload -->
+                <div id="uploadStatus" style="display: none; margin-top: 1rem; padding: 1rem; border-radius: 8px;">
+                </div>
+                
+                <!-- Instruções -->
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(78, 205, 196, 0.1); border-radius: 8px; border: 1px solid rgba(78, 205, 196, 0.3);">
+                    <p style="color: var(--accent-blue); font-size: 0.85rem; margin: 0 0 0.75rem 0; font-weight: 600;">
+                        📋 Formato esperado da planilha:
+                    </p>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                        <div style="display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem;">
+                            <span style="color: var(--text-muted);">Coluna A:</span> <span>Vendedor (BEATRIZ, RAFAEL, ISLA, JULIA)</span>
+                            <span style="color: var(--text-muted);">Coluna B:</span> <span>Anúncios</span>
+                            <span style="color: var(--text-muted);">Coluna C:</span> <span>Números</span>
+                            <span style="color: var(--text-muted);">Coluna D:</span> <span>Discadas</span>
+                            <span style="color: var(--text-muted);">Coluna E:</span> <span>Atendidas</span>
+                            <span style="color: var(--text-muted);">Coluna F:</span> <span>Agendamentos</span>
+                            <span style="color: var(--text-muted);">Coluna G:</span> <span>Visitas</span>
+                            <span style="color: var(--text-muted);">Coluna H:</span> <span>Fechamentos</span>
+                            <span style="color: var(--text-muted);">Coluna I:</span> <span>Produção (R$)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opções de dados salvos -->
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <p style="color: #ef4444; font-size: 0.85rem; margin: 0 0 0.25rem 0; font-weight: 600;">
+                                💾 Dados Salvos Localmente
+                            </p>
+                            <p style="color: var(--text-muted); font-size: 0.75rem; margin: 0;">
+                                Os dados são salvos automaticamente no seu navegador
+                            </p>
+                        </div>
+                        <button id="btnLimparDados" style="background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 8px 16px; border-radius: 6px; font-family: 'Sora', sans-serif; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;">
+                            🗑️ Limpar Dados
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        #uploadArea:hover {
+            border-color: var(--accent-orange);
+            background: rgba(255, 107, 53, 0.05);
+        }
+        
+        #uploadArea.dragover {
+            border-color: var(--accent-orange);
+            background: rgba(255, 107, 53, 0.1);
+            transform: scale(1.01);
+        }
+        
+        #btnAtualizarMetas:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(78, 205, 196, 0.4);
+        }
+    </style>
+
+    <script>
+        // ===== CONFIGURAÇÃO DO GOOGLE SHEETS =====
+        // Deixe vazio para usar dados locais
+        const GOOGLE_SHEETS_CSV_URL = '';  
+        const ATUALIZAR_A_CADA_SEGUNDOS = 30;
+        
+        // ===== CONFIGURAÇÃO DE META =====
+        let META_EQUIPE = 1500000;
+        let META_INDIVIDUAL = META_EQUIPE / 4;
+
+        // ===== CONFIGURAÇÃO DE EQUIPES =====
+        const equipesConfig = {
+            petrolina: {
+                nome: 'Equipe Petrolina',
+                vendedores: ['beatriz', 'rafael', 'isla', 'julia'],
+                nomeVendedores: {
+                    beatriz: "Beatriz",
+                    rafael: "Rafael",
+                    isla: "Isla",
+                    julia: "Julia"
+                }
+            },
+            juazeiro: {
+                nome: 'Equipe Juazeiro (Camila)',
+                vendedores: ['vitoria', 'carol', 'isaac', 'salathiel', 'rafaela'],
+                nomeVendedores: {
+                    vitoria: "Vitória",
+                    carol: "Carol",
+                    isaac: "Isaac",
+                    salathiel: "Salathiel",
+                    rafaela: "Rafaela"
+                }
+            },
+            marcco: {
+                nome: 'Equipe Marcco',
+                vendedores: [],
+                nomeVendedores: {}
+            }
+        };
+
+        // Equipe atual selecionada
+        let equipeAtual = 'petrolina';
+
+        // ===== DADOS POR EQUIPE E MÊS =====
+        const dadosPorEquipe = {
+            petrolina: {
+                '2025-11': {
+                    nome: 'Novembro 2025',
+                    semanas: {
+                        semana1: {
+                            periodo: "01/11 a 08/11",
+                            vendedores: {
+                                beatriz: { anuncios: 132, numeros: 83, discadas: 124, atendidas: 33, agendamentos: 4, visitas: 3, fechamentos: 0, producao: 0 },
+                                rafael: { anuncios: 174, numeros: 121, discadas: 89, atendidas: 30, agendamentos: 9, visitas: 5, fechamentos: 1, producao: 0 },
+                                isla: { anuncios: 178, numeros: 27, discadas: 168, atendidas: 40, agendamentos: 4, visitas: 1, fechamentos: 0, producao: 0 },
+                                julia: { anuncios: 160, numeros: 37, discadas: 65, atendidas: 25, agendamentos: 4, visitas: 1, fechamentos: 0, producao: 0 }
+                            }
+                        },
+                        semana2: {
+                            periodo: "10/11 a 15/11",
+                            vendedores: {
+                                beatriz: { anuncios: 141, numeros: 84, discadas: 117, atendidas: 41, agendamentos: 8, visitas: 4, fechamentos: 1, producao: 0 },
+                                rafael: { anuncios: 159, numeros: 122, discadas: 110, atendidas: 46, agendamentos: 6, visitas: 2, fechamentos: 0, producao: 0 },
+                                isla: { anuncios: 150, numeros: 66, discadas: 144, atendidas: 51, agendamentos: 9, visitas: 1, fechamentos: 0, producao: 0 },
+                                julia: { anuncios: 87, numeros: 79, discadas: 70, atendidas: 31, agendamentos: 6, visitas: 0, fechamentos: 0, producao: 0 }
+                            }
+                        },
+                        semana3: {
+                            periodo: "17/11 a 22/11",
+                            vendedores: {
+                                beatriz: { anuncios: 39, numeros: 79, discadas: 106, atendidas: 23, agendamentos: 6, visitas: 5, fechamentos: 1, producao: 0 },
+                                rafael: { anuncios: 121, numeros: 102, discadas: 99, atendidas: 55, agendamentos: 12, visitas: 7, fechamentos: 1, producao: 0 },
+                                isla: { anuncios: 38, numeros: 54, discadas: 128, atendidas: 37, agendamentos: 6, visitas: 3, fechamentos: 1, producao: 0 },
+                                julia: { anuncios: 14, numeros: 124, discadas: 65, atendidas: 26, agendamentos: 9, visitas: 5, fechamentos: 1, producao: 0 }
+                            }
+                        },
+                        semana4: {
+                            periodo: "24/11 a 29/11",
+                            vendedores: {
+                                beatriz: { anuncios: 43, numeros: 43, discadas: 61, atendidas: 15, agendamentos: 2, visitas: 2, fechamentos: 0, producao: 0 },
+                                rafael: { anuncios: 81, numeros: 34, discadas: 37, atendidas: 28, agendamentos: 3, visitas: 0, fechamentos: 0, producao: 0 },
+                                isla: { anuncios: 27, numeros: 32, discadas: 31, atendidas: 10, agendamentos: 0, visitas: 0, fechamentos: 0, producao: 0 },
+                                julia: { anuncios: 0, numeros: 40, discadas: 40, atendidas: 18, agendamentos: 3, visitas: 2, fechamentos: 0, producao: 0 }
+                            }
+                        }
+                    },
+                    mensal: {
+                        beatriz: { anuncios: 373, numeros: 289, discadas: 409, atendidas: 112, agendamentos: 20, visitas: 14, fechamentos: 2, producao: 439779.95 },
+                        rafael: { anuncios: 551, numeros: 395, discadas: 363, atendidas: 164, agendamentos: 30, visitas: 14, fechamentos: 2, producao: 451641.20 },
+                        isla: { anuncios: 393, numeros: 179, discadas: 471, atendidas: 138, agendamentos: 19, visitas: 5, fechamentos: 1, producao: 118612.46 },
+                        julia: { anuncios: 261, numeros: 285, discadas: 250, atendidas: 102, agendamentos: 23, visitas: 8, fechamentos: 1, producao: 166057.46 }
+                    }
+                }
+            },
+            juazeiro: {},
+            marcco: {}
+        };
+
+        // Referência para compatibilidade
+        let dadosPorMes = dadosPorEquipe.petrolina;
+
+        // Função para criar estrutura de mês vazia para uma equipe
+        function criarMesVazio(equipe) {
+            const vendedores = equipesConfig[equipe]?.vendedores || ['vendedor1', 'vendedor2', 'vendedor3', 'vendedor4'];
+            const semanaVazia = { periodo: "", vendedores: {} };
+            const mensalVazio = {};
+            
+            vendedores.forEach(v => {
+                semanaVazia.vendedores[v] = criarVendedorVazio();
+                mensalVazio[v] = criarVendedorVazio();
+            });
+            
+            return {
+                semanas: {
+                    semana1: JSON.parse(JSON.stringify(semanaVazia)),
+                    semana2: JSON.parse(JSON.stringify(semanaVazia)),
+                    semana3: JSON.parse(JSON.stringify(semanaVazia)),
+                    semana4: JSON.parse(JSON.stringify(semanaVazia))
+                },
+                mensal: mensalVazio
+            };
+        }
+
+        function criarVendedorVazio() {
+            return { anuncios: 0, numeros: 0, discadas: 0, atendidas: 0, agendamentos: 0, visitas: 0, fechamentos: 0, producao: 0 };
+        }
+
+        // Mês atual selecionado
+        let mesAtual = '2025-11';
+
+        // Referências aos dados do mês atual (serão atualizadas após carregar localStorage)
+        let dadosSemanas = {};
+        let dadosMensais = {};
+
+        // Nome dos vendedores (dinâmico por equipe)
+        let nomeVendedores = {};
+
+        // ===== PERSISTÊNCIA DE DADOS (localStorage) =====
+        const STORAGE_KEY = 'dashboard_promove_data_v2';
+        const STORAGE_CONFIG_KEY = 'dashboard_promove_config_v2';
+        const STORAGE_META_KEY = 'dashboard_promove_meta_v2';
+        
+        // Salvar dados no localStorage
+        function salvarDados() {
+            try {
+                // Salvar dados das equipes
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosPorEquipe));
+                
+                // Salvar configuração das equipes (vendedores adicionados)
+                localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(equipesConfig));
+                
+                // Salvar meta
+                localStorage.setItem(STORAGE_META_KEY, JSON.stringify({ META_EQUIPE }));
+                
+                console.log('✓ Dados salvos no localStorage');
+            } catch (error) {
+                console.error('Erro ao salvar dados:', error);
+            }
+        }
+        
+        // Carregar dados do localStorage
+        function carregarDadosSalvos() {
+            try {
+                const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+                
+                if (dadosSalvos) {
+                    // SUBSTITUIR COMPLETAMENTE os dados com os dados salvos
+                    const dados = JSON.parse(dadosSalvos);
+                    
+                    // Limpar e substituir dados de cada equipe
+                    Object.keys(dados).forEach(equipe => {
+                        dadosPorEquipe[equipe] = dados[equipe];
+                    });
+                    
+                    console.log('✓ Dados carregados do localStorage:', Object.keys(dados));
+                }
+                
+                // Carregar configuração das equipes
+                const configSalva = localStorage.getItem(STORAGE_CONFIG_KEY);
+                if (configSalva) {
+                    const config = JSON.parse(configSalva);
+                    Object.keys(config).forEach(equipe => {
+                        if (equipesConfig[equipe]) {
+                            equipesConfig[equipe].vendedores = config[equipe].vendedores || [];
+                            equipesConfig[equipe].nomeVendedores = config[equipe].nomeVendedores || {};
+                        } else {
+                            equipesConfig[equipe] = config[equipe];
+                        }
+                    });
+                    console.log('✓ Configuração das equipes carregada');
+                }
+                
+                // Carregar meta
+                const metaSalva = localStorage.getItem(STORAGE_META_KEY);
+                if (metaSalva) {
+                    const meta = JSON.parse(metaSalva);
+                    META_EQUIPE = meta.META_EQUIPE || 1500000;
+                    console.log('✓ Meta carregada:', META_EQUIPE);
+                }
+                
+                return dadosSalvos !== null;
+            } catch (error) {
+                console.error('Erro ao carregar dados salvos:', error);
+                return false;
+            }
+        }
+        
+        // Limpar todos os dados salvos
+        function limparDadosSalvos() {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(STORAGE_CONFIG_KEY);
+            localStorage.removeItem(STORAGE_META_KEY);
+            // Limpar versões antigas também
+            localStorage.removeItem('dashboard_promove_data');
+            localStorage.removeItem('dashboard_promove_config');
+            localStorage.removeItem('dashboard_promove_meta');
+            mostrarNotificacao('🗑️ Dados locais limpos!');
+            location.reload();
+        }
+        
+        // Carregar dados salvos na inicialização
+        const dadosForamCarregados = carregarDadosSalvos();
+        console.log('Dados carregados do storage:', dadosForamCarregados);
+        
+        // Inicializar referências após carregar dados
+        dadosPorMes = dadosPorEquipe[equipeAtual] || {};
+        if (dadosPorMes[mesAtual]) {
+            dadosSemanas = dadosPorMes[mesAtual].semanas || {};
+            dadosMensais = dadosPorMes[mesAtual].mensal || {};
+        } else if (dadosPorEquipe.petrolina && dadosPorEquipe.petrolina['2025-11']) {
+            // Fallback para dados padrão se não houver dados salvos
+            dadosSemanas = dadosPorEquipe.petrolina['2025-11'].semanas;
+            dadosMensais = dadosPorEquipe.petrolina['2025-11'].mensal;
+        }
+        nomeVendedores = equipesConfig[equipeAtual]?.nomeVendedores || equipesConfig.petrolina.nomeVendedores;
+
+        const periodoLabels = {
+            mensal: "Mês Completo",
+            quinzena1: "1ª Quinzena",
+            quinzena2: "2ª Quinzena",
+            semana1: "Semana 1",
+            semana2: "Semana 2",
+            semana3: "Semana 3",
+            semana4: "Semana 4"
+        };
+
+        const indicadorLabels = {
+            anuncios: 'Anúncios',
+            numeros: 'Números',
+            discadas: 'Discadas',
+            atendidas: 'Atendidas',
+            agendamentos: 'Agendamentos',
+            visitas: 'Visitas',
+            fechamentos: 'Fechamentos'
+        };
+
+        const indicadorCores = {
+            anuncios: '#ff6b35',
+            numeros: '#ff8c5a',
+            discadas: '#4ecdc4',
+            atendidas: '#44a08d',
+            agendamentos: '#a855f7',
+            visitas: '#7c3aed',
+            fechamentos: '#22c55e'
+        };
+
+        // ===== MULTI-SELECT LOGIC =====
+        function setupMultiSelect(containerId, triggerId, dropdownId, allCheckboxId, onChange) {
+            const trigger = document.getElementById(triggerId);
+            const dropdown = document.getElementById(dropdownId);
+            const allCheckbox = document.getElementById(allCheckboxId);
+            const checkboxes = dropdown.querySelectorAll('input[type="checkbox"]:not([value="all"])');
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = dropdown.classList.contains('show');
+                document.querySelectorAll('.multi-select-dropdown').forEach(d => d.classList.remove('show'));
+                document.querySelectorAll('.multi-select-trigger').forEach(t => t.classList.remove('active'));
+                if (!isActive) {
+                    dropdown.classList.add('show');
+                    trigger.classList.add('active');
+                }
+            });
+
+            allCheckbox.addEventListener('change', () => {
+                checkboxes.forEach(cb => cb.checked = allCheckbox.checked);
+                updateTriggerText();
+                onChange();
+            });
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const allChecked = Array.from(checkboxes).every(c => c.checked);
+                    const noneChecked = Array.from(checkboxes).every(c => !c.checked);
+                    if (noneChecked) cb.checked = true;
+                    allCheckbox.checked = allChecked;
+                    updateTriggerText();
+                    onChange();
+                });
+            });
+
+            function updateTriggerText() {
+                const selected = Array.from(checkboxes).filter(cb => cb.checked);
+                const textSpan = trigger.querySelector('.selected-text');
+                if (selected.length === checkboxes.length) {
+                    if (containerId === 'periodoContainer') textSpan.textContent = 'Todos os Períodos';
+                    else if (containerId === 'vendedorContainer') textSpan.textContent = 'Todos os Vendedores';
+                    else textSpan.textContent = 'Todos os Indicadores';
+                } else if (selected.length === 1) {
+                    textSpan.textContent = selected[0].nextElementSibling.textContent;
+                } else {
+                    textSpan.textContent = `${selected.length} selecionados`;
+                }
+            }
+
+            return {
+                getSelected: () => Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value)
+            };
+        }
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.multi-select-dropdown').forEach(d => d.classList.remove('show'));
+            document.querySelectorAll('.multi-select-trigger').forEach(t => t.classList.remove('active'));
+        });
+
+        document.querySelectorAll('.multi-select-dropdown').forEach(dropdown => {
+            dropdown.addEventListener('click', e => e.stopPropagation());
+        });
+
+        // ===== FUNÇÕES AUXILIARES =====
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+        }
+
+        function formatNumber(value) {
+            return new Intl.NumberFormat('pt-BR').format(value);
+        }
+
+        function formatPercent(value) {
+            if (isNaN(value) || !isFinite(value)) return "0%";
+            return value.toFixed(1) + "%";
+        }
+
+        function calcPercent(part, total) {
+            if (total === 0) return 0;
+            return (part / total) * 100;
+        }
+
+        function getPercentClass(value) {
+            if (value >= 50) return "percent-high";
+            if (value >= 25) return "percent-medium";
+            return "percent-low";
+        }
+
+        function getMetaClass(percent) {
+            if (percent >= 80) return "high";
+            if (percent >= 50) return "medium";
+            return "low";
+        }
+
+        // ===== OBTER DADOS FILTRADOS =====
+        function getDadosPeriodo(periodo) {
+            if (periodo === 'mensal') {
+                return JSON.parse(JSON.stringify(dadosMensais));
+            } else if (periodo === 'quinzena1') {
+                const dados = {};
+                ['beatriz', 'rafael', 'isla', 'julia'].forEach(v => {
+                    dados[v] = {
+                        anuncios: dadosSemanas.semana1.vendedores[v].anuncios + dadosSemanas.semana2.vendedores[v].anuncios,
+                        numeros: dadosSemanas.semana1.vendedores[v].numeros + dadosSemanas.semana2.vendedores[v].numeros,
+                        discadas: dadosSemanas.semana1.vendedores[v].discadas + dadosSemanas.semana2.vendedores[v].discadas,
+                        atendidas: dadosSemanas.semana1.vendedores[v].atendidas + dadosSemanas.semana2.vendedores[v].atendidas,
+                        agendamentos: dadosSemanas.semana1.vendedores[v].agendamentos + dadosSemanas.semana2.vendedores[v].agendamentos,
+                        visitas: dadosSemanas.semana1.vendedores[v].visitas + dadosSemanas.semana2.vendedores[v].visitas,
+                        fechamentos: dadosSemanas.semana1.vendedores[v].fechamentos + dadosSemanas.semana2.vendedores[v].fechamentos,
+                        producao: 0
+                    };
+                });
+                return dados;
+            } else if (periodo === 'quinzena2') {
+                const dados = {};
+                ['beatriz', 'rafael', 'isla', 'julia'].forEach(v => {
+                    dados[v] = {
+                        anuncios: dadosSemanas.semana3.vendedores[v].anuncios + dadosSemanas.semana4.vendedores[v].anuncios,
+                        numeros: dadosSemanas.semana3.vendedores[v].numeros + dadosSemanas.semana4.vendedores[v].numeros,
+                        discadas: dadosSemanas.semana3.vendedores[v].discadas + dadosSemanas.semana4.vendedores[v].discadas,
+                        atendidas: dadosSemanas.semana3.vendedores[v].atendidas + dadosSemanas.semana4.vendedores[v].atendidas,
+                        agendamentos: dadosSemanas.semana3.vendedores[v].agendamentos + dadosSemanas.semana4.vendedores[v].agendamentos,
+                        visitas: dadosSemanas.semana3.vendedores[v].visitas + dadosSemanas.semana4.vendedores[v].visitas,
+                        fechamentos: dadosSemanas.semana3.vendedores[v].fechamentos + dadosSemanas.semana4.vendedores[v].fechamentos,
+                        producao: 0
+                    };
+                });
+                return dados;
+            } else {
+                return JSON.parse(JSON.stringify(dadosSemanas[periodo].vendedores));
+            }
+        }
+
+        function getDadosFiltrados() {
+            const periodos = periodoSelect.getSelected();
+            const vendedores = vendedorSelect.getSelected();
+            
+            // Se múltiplos períodos são selecionados ou se "mensal" está incluído, 
+            // usar dados do mês completo em vez de somar
+            let dadosPeriodo;
+            
+            if (periodos.length > 1 || periodos.includes('mensal')) {
+                // Usar dados mensais consolidados
+                dadosPeriodo = JSON.parse(JSON.stringify(dadosMensais));
+            } else if (periodos.length === 1) {
+                // Usar dados do período específico selecionado
+                dadosPeriodo = getDadosPeriodo(periodos[0]);
+            } else {
+                // Fallback para dados mensais
+                dadosPeriodo = JSON.parse(JSON.stringify(dadosMensais));
+            }
+            
+            // Filtrar apenas os vendedores selecionados
+            const dadosFiltrados = {};
+            vendedores.forEach(v => {
+                if (dadosPeriodo[v]) {
+                    dadosFiltrados[v] = dadosPeriodo[v];
+                }
+            });
+
+            return dadosFiltrados;
+        }
+
+        function getTotais(dados) {
+            const totais = {
+                anuncios: 0, numeros: 0, discadas: 0, atendidas: 0,
+                agendamentos: 0, visitas: 0, fechamentos: 0, producao: 0
+            };
+
+            Object.values(dados).forEach(v => {
+                totais.anuncios += v.anuncios;
+                totais.numeros += v.numeros;
+                totais.discadas += v.discadas;
+                totais.atendidas += v.atendidas;
+                totais.agendamentos += v.agendamentos;
+                totais.visitas += v.visitas;
+                totais.fechamentos += v.fechamentos;
+                totais.producao += v.producao || 0;
+            });
+
+            return totais;
+        }
+
+        // ===== RENDERIZAÇÃO =====
+        function renderMetas() {
+            const totalProducao = Object.values(dadosMensais).reduce((sum, v) => sum + (v.producao || 0), 0);
+            const percentEquipe = calcPercent(totalProducao, META_EQUIPE);
+            const metaClass = getMetaClass(percentEquipe);
+
+            document.getElementById('metaAtualEquipe').textContent = formatCurrency(totalProducao);
+            document.getElementById('metaTotalEquipe').textContent = `de ${formatCurrency(META_EQUIPE)}`;
+            document.getElementById('metaProgressEquipe').style.width = Math.min(percentEquipe, 100) + '%';
+            document.getElementById('metaProgressEquipe').className = `meta-progress-bar ${metaClass}`;
+            document.getElementById('metaPercentEquipe').textContent = formatPercent(percentEquipe) + ' da meta';
+            document.getElementById('metaPercentEquipe').className = `meta-percent ${metaClass}`;
+            
+            // Renderizar Top 3 Vendas
+            renderTopVendas();
+            
+            // Renderizar Top 3 Performance
+            renderTopPerformance();
+        }
+        
+        function renderTopVendas() {
+            const vendedores = Object.entries(dadosMensais)
+                .map(([key, v]) => ({
+                    key,
+                    nome: nomeVendedores[key] || key,
+                    producao: v.producao || 0
+                }))
+                .filter(v => v.producao > 0)
+                .sort((a, b) => b.producao - a.producao)
+                .slice(0, 3);
+            
+            const container = document.getElementById('topVendas');
+            
+            if (vendedores.length === 0) {
+                container.innerHTML = '<div class="top-item"><span style="color: var(--text-muted); font-size: 0.85rem;">Sem dados de vendas</span></div>';
+                return;
+            }
+            
+            const positionClasses = ['gold', 'silver', 'bronze'];
+            const medals = ['🥇', '🥈', '🥉'];
+            
+            container.innerHTML = vendedores.map((v, i) => `
+                <div class="top-item">
+                    <div class="top-position ${positionClasses[i]}">${i + 1}</div>
+                    <div class="top-info">
+                        <div class="top-name">${v.nome}</div>
+                        <div class="top-value">${formatCurrency(v.producao)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderTopPerformance() {
+            // Calcular score de performance baseado em aproveitamento geral
+            const vendedores = Object.entries(dadosMensais)
+                .map(([key, v]) => {
+                    // Taxa de conversão geral (números/anúncios, agendamentos/discadas, visitas/agendamentos, fechamentos/visitas)
+                    const taxaNumeros = v.anuncios > 0 ? (v.numeros / v.anuncios) * 100 : 0;
+                    const taxaAgendamentos = v.discadas > 0 ? (v.agendamentos / v.discadas) * 100 : 0;
+                    const taxaVisitas = v.agendamentos > 0 ? (v.visitas / v.agendamentos) * 100 : 0;
+                    const taxaFechamentos = v.visitas > 0 ? (v.fechamentos / v.visitas) * 100 : 0;
+                    const taxaAtendidas = v.discadas > 0 ? (v.atendidas / v.discadas) * 100 : 0;
+                    
+                    // Score ponderado (fechamentos tem maior peso)
+                    const score = (taxaNumeros * 0.1) + (taxaAtendidas * 0.15) + (taxaAgendamentos * 0.2) + (taxaVisitas * 0.25) + (taxaFechamentos * 0.3);
+                    
+                    // Verificar se tem atividade mínima
+                    const temAtividade = v.anuncios > 0 || v.discadas > 0;
+                    
+                    return {
+                        key,
+                        nome: nomeVendedores[key] || key,
+                        score,
+                        taxaFechamentos,
+                        temAtividade
+                    };
+                })
+                .filter(v => v.temAtividade)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 3);
+            
+            const container = document.getElementById('topPerformance');
+            
+            if (vendedores.length === 0) {
+                container.innerHTML = '<div class="top-item"><span style="color: var(--text-muted); font-size: 0.85rem;">Sem dados de performance</span></div>';
+                return;
+            }
+            
+            const positionClasses = ['gold', 'silver', 'bronze'];
+            
+            container.innerHTML = vendedores.map((v, i) => `
+                <div class="top-item">
+                    <div class="top-position ${positionClasses[i]}">${i + 1}</div>
+                    <div class="top-info">
+                        <div class="top-name">${v.nome}</div>
+                        <div class="top-metric">Score: ${v.score.toFixed(1)} pts</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderKPIs() {
+            const dados = getDadosFiltrados();
+            const totais = getTotais(dados);
+            const indicadores = indicadorSelect.getSelected();
+            const periodos = periodoSelect.getSelected();
+            const temProducao = periodos.includes('mensal') && periodos.length === 1;
+
+            let kpis = [];
+
+            if (indicadores.includes('anuncios')) {
+                kpis.push({ label: "Anúncios", value: formatNumber(totais.anuncios), percent: null });
+            }
+            if (indicadores.includes('numeros')) {
+                kpis.push({ label: "Números", value: formatNumber(totais.numeros), percent: formatPercent(calcPercent(totais.numeros, totais.anuncios)) + " dos anúncios" });
+            }
+            if (indicadores.includes('discadas')) {
+                kpis.push({ label: "Discadas", value: formatNumber(totais.discadas), percent: null });
+            }
+            if (indicadores.includes('atendidas')) {
+                kpis.push({ label: "Atendidas", value: formatNumber(totais.atendidas), percent: formatPercent(calcPercent(totais.atendidas, totais.discadas)) + " das discadas" });
+            }
+            if (indicadores.includes('agendamentos')) {
+                kpis.push({ label: "Agendamentos", value: formatNumber(totais.agendamentos), percent: formatPercent(calcPercent(totais.agendamentos, totais.atendidas)) + " das atendidas" });
+            }
+            if (indicadores.includes('visitas')) {
+                kpis.push({ label: "Visitas", value: formatNumber(totais.visitas), percent: formatPercent(calcPercent(totais.visitas, totais.agendamentos)) + " dos agend." });
+            }
+            if (indicadores.includes('fechamentos')) {
+                kpis.push({ label: "Fechamentos", value: formatNumber(totais.fechamentos), percent: formatPercent(calcPercent(totais.fechamentos, totais.visitas)) + " das visitas" });
+            }
+            
+            kpis.push({ 
+                label: "Produção", 
+                value: temProducao ? formatCurrency(totais.producao) : "—", 
+                percent: null, 
+                isCurrency: true 
+            });
+            
+            kpis.push({ 
+                label: "% da Meta", 
+                value: temProducao ? formatPercent(calcPercent(totais.producao, META_EQUIPE)) : "—", 
+                percent: temProducao ? `Meta: ${formatCurrency(META_EQUIPE)}` : null,
+                isMeta: true 
+            });
+
+            const grid = document.getElementById('kpiGrid');
+            grid.innerHTML = kpis.map(kpi => `
+                <div class="kpi-card">
+                    <div class="label">${kpi.label}</div>
+                    <div class="value ${kpi.isCurrency ? 'currency' : ''}">${kpi.value}</div>
+                    ${kpi.percent ? `<div class="percent">${kpi.percent}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderComparativo() {
+            const vendedores = vendedorSelect.getSelected();
+            const comparativoSection = document.getElementById('comparativoSection');
+            
+            // Só mostrar se houver 2 ou mais vendedores selecionados
+            if (vendedores.length < 2) {
+                comparativoSection.style.display = 'none';
+                return;
+            }
+            
+            comparativoSection.style.display = 'block';
+            
+            const dados = getDadosFiltrados();
+            const periodos = periodoSelect.getSelected();
+            const temProducao = periodos.includes('mensal') || periodos.length > 1;
+            
+            // Atualizar subtítulo
+            const nomesVendedores = vendedores.map(v => nomeVendedores[v]).join(' vs ');
+            document.getElementById('comparativoSubtitle').textContent = nomesVendedores;
+            
+            // Definir indicadores para comparar
+            const indicadoresComparar = [
+                { key: 'anuncios', label: 'Anúncios', color: '#ff6b35' },
+                { key: 'numeros', label: 'Números', color: '#ff8c5a' },
+                { key: 'discadas', label: 'Discadas', color: '#4ecdc4' },
+                { key: 'atendidas', label: 'Atendidas', color: '#44a08d' },
+                { key: 'agendamentos', label: 'Agendamentos', color: '#a855f7' },
+                { key: 'visitas', label: 'Visitas', color: '#7c3aed' },
+                { key: 'fechamentos', label: 'Fechamentos', color: '#22c55e' }
+            ];
+            
+            if (temProducao) {
+                indicadoresComparar.push({ key: 'producao', label: 'Produção', color: '#fbbf24', isCurrency: true });
+            }
+            
+            // Cores dos vendedores
+            const coresVendedores = {
+                beatriz: '#ff6b35',
+                rafael: '#4ecdc4',
+                isla: '#a855f7',
+                julia: '#ec4899'
+            };
+            
+            // Contar vitórias de cada vendedor
+            const vitorias = {};
+            vendedores.forEach(v => vitorias[v] = 0);
+            
+            // Gerar HTML das barras comparativas
+            let barsHTML = '<div class="comparativo-container">';
+            
+            indicadoresComparar.forEach(ind => {
+                // Encontrar o máximo valor para este indicador
+                const valores = vendedores.map(v => dados[v]?.[ind.key] || 0);
+                const maxValor = Math.max(...valores);
+                const vencedor = vendedores.find(v => (dados[v]?.[ind.key] || 0) === maxValor);
+                
+                // Contar vitória (só se não for empate)
+                const vencedores = vendedores.filter(v => (dados[v]?.[ind.key] || 0) === maxValor);
+                if (vencedores.length === 1) {
+                    vitorias[vencedor]++;
+                }
+                
+                barsHTML += `
+                    <div class="comparativo-indicador">
+                        <div class="comparativo-label">${ind.label}</div>
+                        <div class="comparativo-bars">
+                `;
+                
+                vendedores.forEach(v => {
+                    const valor = dados[v]?.[ind.key] || 0;
+                    const percentWidth = maxValor > 0 ? (valor / maxValor) * 100 : 0;
+                    const isWinner = valor === maxValor && vencedores.length === 1;
+                    const valorFormatado = ind.isCurrency ? formatCurrency(valor) : formatNumber(valor);
+                    
+                    barsHTML += `
+                        <div class="comparativo-bar-row">
+                            <div class="comparativo-vendedor">${nomeVendedores[v]}</div>
+                            <div class="comparativo-bar-container">
+                                <div class="comparativo-bar" style="width: ${Math.max(percentWidth, 8)}%; background: ${coresVendedores[v]};">
+                                    <span class="comparativo-bar-value">${valorFormatado}</span>
+                                </div>
+                            </div>
+                            <div class="comparativo-winner ${isWinner ? 'is-winner' : 'not-winner'}">
+                                ${isWinner ? '🏆' : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                barsHTML += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            barsHTML += '</div>';
+            
+            // Gerar resumo com vencedor geral
+            const maxVitorias = Math.max(...Object.values(vitorias));
+            const vencedorGeral = Object.entries(vitorias).filter(([k, v]) => v === maxVitorias);
+            
+            barsHTML += '<div class="comparativo-resumo">';
+            
+            // Ordenar por vitórias
+            const vendedoresOrdenados = vendedores.sort((a, b) => vitorias[b] - vitorias[a]);
+            
+            vendedoresOrdenados.forEach(v => {
+                const isOverallWinner = vitorias[v] === maxVitorias && vencedorGeral.length === 1;
+                
+                barsHTML += `
+                    <div class="comparativo-resumo-card ${isOverallWinner ? 'winner' : ''}">
+                        <div class="avatar-container" style="background: ${coresVendedores[v]};">
+                            ${nomeVendedores[v].charAt(0)}
+                        </div>
+                        <div class="nome">${nomeVendedores[v]}</div>
+                        <div class="vitorias"><strong>${vitorias[v]}</strong> de ${indicadoresComparar.length} indicadores</div>
+                        ${isOverallWinner ? '<div class="badge-winner">🏆 Melhor Desempenho</div>' : ''}
+                    </div>
+                `;
+            });
+            
+            barsHTML += '</div>';
+            
+            document.getElementById('comparativoContent').innerHTML = barsHTML;
+        }
+
+        function renderTable() {
+            const dados = getDadosFiltrados();
+            const indicadores = indicadorSelect.getSelected();
+            const periodos = periodoSelect.getSelected();
+            const temProducao = periodos.includes('mensal') && periodos.length === 1;
+
+            const selectedPeriodos = periodos.map(p => periodoLabels[p]);
+            document.getElementById('tableSubtitle').textContent = selectedPeriodos.join(', ');
+
+            let headerHTML = '<th>Vendedor</th>';
+            if (indicadores.includes('anuncios')) headerHTML += '<th>Anúncios</th>';
+            if (indicadores.includes('numeros')) headerHTML += '<th>Números</th>';
+            if (indicadores.includes('discadas')) headerHTML += '<th>Discadas</th>';
+            if (indicadores.includes('atendidas')) headerHTML += '<th>Atendidas</th>';
+            if (indicadores.includes('agendamentos')) headerHTML += '<th>Agendam.</th>';
+            if (indicadores.includes('visitas')) headerHTML += '<th>Visitas</th>';
+            if (indicadores.includes('fechamentos')) headerHTML += '<th>Fecham.</th>';
+            headerHTML += '<th>Produção</th><th>% Meta</th>';
+            
+            document.getElementById('tableHeader').innerHTML = headerHTML;
+
+            const tbody = document.getElementById('tableBody');
+            let rows = '';
+
+            Object.entries(dados).forEach(([key, v]) => {
+                const inicial = nomeVendedores[key].charAt(0);
+                const percentMeta = calcPercent(v.producao, META_INDIVIDUAL);
+                const metaClass = getMetaClass(percentMeta);
+                
+                let rowHTML = `
+                    <td>
+                        <div class="vendedor-name">
+                            <div class="vendedor-avatar avatar-${key}">${inicial}</div>
+                            ${nomeVendedores[key]}
+                        </div>
+                    </td>
+                `;
+                
+                if (indicadores.includes('anuncios')) rowHTML += `<td>${formatNumber(v.anuncios)}</td>`;
+                if (indicadores.includes('numeros')) rowHTML += `<td>${formatNumber(v.numeros)}</td>`;
+                if (indicadores.includes('discadas')) rowHTML += `<td>${formatNumber(v.discadas)}</td>`;
+                if (indicadores.includes('atendidas')) rowHTML += `<td>${formatNumber(v.atendidas)}</td>`;
+                if (indicadores.includes('agendamentos')) rowHTML += `<td>${formatNumber(v.agendamentos)}</td>`;
+                if (indicadores.includes('visitas')) rowHTML += `<td>${formatNumber(v.visitas)}</td>`;
+                if (indicadores.includes('fechamentos')) rowHTML += `<td class="highlight-value">${formatNumber(v.fechamentos)}</td>`;
+                
+                rowHTML += `<td class="highlight-value">${temProducao && v.producao ? formatCurrency(v.producao) : '—'}</td>`;
+                rowHTML += `<td><span class="percent-badge ${metaClass === 'high' ? 'percent-high' : metaClass === 'medium' ? 'percent-medium' : 'percent-low'}">${temProducao ? formatPercent(percentMeta) : '—'}</span></td>`;
+                
+                rows += `<tr>${rowHTML}</tr>`;
+            });
+
+            const totais = getTotais(dados);
+            const percentMetaTotal = calcPercent(totais.producao, META_EQUIPE);
+            const metaClassTotal = getMetaClass(percentMetaTotal);
+            
+            let totalRowHTML = `
+                <td>
+                    <div class="vendedor-name">
+                        <div class="vendedor-avatar" style="background: var(--gradient-orange);">Σ</div>
+                        TOTAL
+                    </div>
+                </td>
+            `;
+            
+            if (indicadores.includes('anuncios')) totalRowHTML += `<td>${formatNumber(totais.anuncios)}</td>`;
+            if (indicadores.includes('numeros')) totalRowHTML += `<td>${formatNumber(totais.numeros)}</td>`;
+            if (indicadores.includes('discadas')) totalRowHTML += `<td>${formatNumber(totais.discadas)}</td>`;
+            if (indicadores.includes('atendidas')) totalRowHTML += `<td>${formatNumber(totais.atendidas)}</td>`;
+            if (indicadores.includes('agendamentos')) totalRowHTML += `<td>${formatNumber(totais.agendamentos)}</td>`;
+            if (indicadores.includes('visitas')) totalRowHTML += `<td>${formatNumber(totais.visitas)}</td>`;
+            if (indicadores.includes('fechamentos')) totalRowHTML += `<td class="highlight-value">${formatNumber(totais.fechamentos)}</td>`;
+            
+            totalRowHTML += `<td class="highlight-value">${temProducao ? formatCurrency(totais.producao) : '—'}</td>`;
+            totalRowHTML += `<td><span class="percent-badge ${metaClassTotal === 'high' ? 'percent-high' : metaClassTotal === 'medium' ? 'percent-medium' : 'percent-low'}">${temProducao ? formatPercent(percentMetaTotal) : '—'}</span></td>`;
+            
+            rows += `<tr style="background: var(--bg-secondary); font-weight: 600;">${totalRowHTML}</tr>`;
+
+            tbody.innerHTML = rows;
+        }
+
+        function renderFunnel() {
+            const dados = getDadosFiltrados();
+            const totais = getTotais(dados);
+            const indicadores = indicadorSelect.getSelected();
+
+            const allSteps = [
+                { key: 'anuncios', label: "Anúncios", value: totais.anuncios, color: "#ff6b35" },
+                { key: 'numeros', label: "Números", value: totais.numeros, color: "#ff8c5a" },
+                { key: 'discadas', label: "Discadas", value: totais.discadas, color: "#4ecdc4" },
+                { key: 'atendidas', label: "Atendidas", value: totais.atendidas, color: "#44a08d" },
+                { key: 'agendamentos', label: "Agendamentos", value: totais.agendamentos, color: "#a855f7" },
+                { key: 'visitas', label: "Visitas", value: totais.visitas, color: "#7c3aed" },
+                { key: 'fechamentos', label: "Fechamentos", value: totais.fechamentos, color: "#22c55e" }
+            ];
+
+            const steps = allSteps.filter(s => indicadores.includes(s.key));
+            const maxValue = Math.max(...steps.map(s => s.value));
+
+            const container = document.getElementById('funnelContainer');
+            
+            // Criar funil com larguras proporcionais (de 100% até 30%)
+            const totalSteps = steps.length;
+            
+            container.innerHTML = steps.map((step, i) => {
+                // Calcular largura do funil (decresce de 100% até o mínimo proporcional ao valor)
+                const minWidth = 30;
+                const maxWidth = 100;
+                const widthPercent = maxValue > 0 
+                    ? minWidth + ((step.value / maxValue) * (maxWidth - minWidth))
+                    : minWidth;
+                
+                const percentFromPrevious = i > 0 && steps[i-1].value > 0 
+                    ? calcPercent(step.value, steps[i-1].value) 
+                    : null;
+
+                return `
+                    <div class="funnel-step">
+                        <div class="funnel-segment" style="width: ${widthPercent}%; background: ${step.color};">
+                            <div class="funnel-content">
+                                <span class="funnel-label-text">${step.label}</span>
+                                <span class="funnel-value-text">${formatNumber(step.value)}</span>
+                            </div>
+                        </div>
+                        ${percentFromPrevious !== null ? `<div class="funnel-percent-badge">${formatPercent(percentFromPrevious)}</div>` : ''}
+                    </div>
+                    ${i < steps.length - 1 ? '<div class="funnel-arrow"></div>' : ''}
+                `;
+            }).join('');
+        }
+
+        function renderConversionRates() {
+            const dados = getDadosFiltrados();
+            const totais = getTotais(dados);
+
+            const rates = [
+                { label: "Atendidas / Discadas", rate: calcPercent(totais.atendidas, totais.discadas) },
+                { label: "Agend. / Atendidas", rate: calcPercent(totais.agendamentos, totais.atendidas) },
+                { label: "Visitas / Agend.", rate: calcPercent(totais.visitas, totais.agendamentos) },
+                { label: "Fech. / Visitas", rate: calcPercent(totais.fechamentos, totais.visitas) },
+                { label: "Fech. / Anúncios", rate: calcPercent(totais.fechamentos, totais.anuncios) },
+                { label: "Fech. / Atendidas", rate: calcPercent(totais.fechamentos, totais.atendidas) }
+            ];
+
+            const grid = document.getElementById('conversionGrid');
+            grid.innerHTML = rates.map(r => `
+                <div class="conversion-item">
+                    <div class="rate">${formatPercent(r.rate)}</div>
+                    <div class="label">${r.label}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderRanking() {
+            const vendedores = vendedorSelect.getSelected();
+            
+            const ranking = Object.entries(dadosMensais)
+                .filter(([key]) => vendedores.includes(key))
+                .map(([key, v]) => ({ key, ...v, percentMeta: calcPercent(v.producao, META_INDIVIDUAL) }))
+                .sort((a, b) => b.producao - a.producao);
+
+            const positions = ['gold', 'silver', 'bronze', 'regular'];
+
+            const container = document.getElementById('rankingProducao');
+            container.innerHTML = ranking.map((v, i) => `
+                <div class="ranking-item">
+                    <div class="ranking-position ${positions[i] || 'regular'}">${i + 1}º</div>
+                    <div class="ranking-info">
+                        <div class="ranking-name">${nomeVendedores[v.key]}</div>
+                        <div class="ranking-details">${v.fechamentos} fechamento${v.fechamentos !== 1 ? 's' : ''} • ${formatPercent(v.percentMeta)} da meta</div>
+                    </div>
+                    <div class="ranking-value">${formatCurrency(v.producao)}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderAproveitamentoTable() {
+            const dados = getDadosFiltrados();
+
+            const tbody = document.getElementById('aproveitamentoBody');
+            let rows = '';
+
+            Object.entries(dados).forEach(([key, v]) => {
+                const taxas = {
+                    numAnun: calcPercent(v.numeros, v.anuncios),
+                    discNum: calcPercent(v.discadas, v.numeros),
+                    atendDisc: calcPercent(v.atendidas, v.discadas),
+                    agendAtend: calcPercent(v.agendamentos, v.atendidas),
+                    visitAgend: calcPercent(v.visitas, v.agendamentos),
+                    fechVisit: calcPercent(v.fechamentos, v.visitas),
+                    fechAnun: calcPercent(v.fechamentos, v.anuncios)
+                };
+
+                rows += `
+                    <tr>
+                        <td>
+                            <div class="vendedor-name">
+                                <div class="vendedor-avatar avatar-${key}">${nomeVendedores[key].charAt(0)}</div>
+                                ${nomeVendedores[key]}
+                            </div>
+                        </td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.numAnun)}">${formatPercent(taxas.numAnun)}</span></td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.discNum)}">${formatPercent(taxas.discNum)}</span></td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.atendDisc)}">${formatPercent(taxas.atendDisc)}</span></td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.agendAtend)}">${formatPercent(taxas.agendAtend)}</span></td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.visitAgend)}">${formatPercent(taxas.visitAgend)}</span></td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.fechVisit)}">${formatPercent(taxas.fechVisit)}</span></td>
+                        <td><span class="percent-badge ${getPercentClass(taxas.fechAnun)}">${formatPercent(taxas.fechAnun)}</span></td>
+                    </tr>
+                `;
+            });
+
+            const totais = getTotais(dados);
+            const taxasTotais = {
+                numAnun: calcPercent(totais.numeros, totais.anuncios),
+                discNum: calcPercent(totais.discadas, totais.numeros),
+                atendDisc: calcPercent(totais.atendidas, totais.discadas),
+                agendAtend: calcPercent(totais.agendamentos, totais.atendidas),
+                visitAgend: calcPercent(totais.visitas, totais.agendamentos),
+                fechVisit: calcPercent(totais.fechamentos, totais.visitas),
+                fechAnun: calcPercent(totais.fechamentos, totais.anuncios)
+            };
+
+            rows += `
+                <tr style="background: var(--bg-secondary); font-weight: 600;">
+                    <td>
+                        <div class="vendedor-name">
+                            <div class="vendedor-avatar" style="background: var(--gradient-orange);">Σ</div>
+                            TOTAL
+                        </div>
+                    </td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.numAnun)}">${formatPercent(taxasTotais.numAnun)}</span></td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.discNum)}">${formatPercent(taxasTotais.discNum)}</span></td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.atendDisc)}">${formatPercent(taxasTotais.atendDisc)}</span></td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.agendAtend)}">${formatPercent(taxasTotais.agendAtend)}</span></td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.visitAgend)}">${formatPercent(taxasTotais.visitAgend)}</span></td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.fechVisit)}">${formatPercent(taxasTotais.fechVisit)}</span></td>
+                    <td><span class="percent-badge ${getPercentClass(taxasTotais.fechAnun)}">${formatPercent(taxasTotais.fechAnun)}</span></td>
+                </tr>
+            `;
+
+            tbody.innerHTML = rows;
+        }
+
+        // ===== GRÁFICOS =====
+        let weeklyChart = null;
+        let vendedorChart = null;
+
+        function renderWeeklyChart() {
+            const indicadores = indicadorSelect.getSelected();
+            const vendedores = vendedorSelect.getSelected();
+
+            const ctx = document.getElementById('weeklyChart').getContext('2d');
+
+            if (weeklyChart) weeklyChart.destroy();
+
+            const semanas = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'];
+            const indicadoresChart = indicadores.length > 3 
+                ? ['fechamentos', 'visitas', 'agendamentos'].filter(i => indicadores.includes(i))
+                : indicadores;
+
+            const datasets = indicadoresChart.map(ind => {
+                const data = ['semana1', 'semana2', 'semana3', 'semana4'].map(semana => {
+                    return vendedores.reduce((sum, v) => {
+                        return sum + (dadosSemanas[semana].vendedores[v]?.[ind] || 0);
+                    }, 0);
+                });
+
+                return {
+                    label: indicadorLabels[ind],
+                    data: data,
+                    borderColor: indicadorCores[ind],
+                    backgroundColor: indicadorCores[ind] + '20',
+                    tension: 0.4,
+                    fill: true
+                };
+            });
+
+            weeklyChart = new Chart(ctx, {
+                type: 'line',
+                data: { labels: semanas, datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#a1a1aa', font: { family: 'Sora' } }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa', font: { family: 'Sora' } } },
+                        y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa', font: { family: 'Space Mono' } } }
+                    }
+                }
+            });
+        }
+
+        function renderVendedorChart() {
+            const indicadores = indicadorSelect.getSelected();
+            const dados = getDadosFiltrados();
+
+            const ctx = document.getElementById('vendedorChart').getContext('2d');
+
+            if (vendedorChart) vendedorChart.destroy();
+
+            const vendedoresKeys = Object.keys(dados);
+
+            const datasets = indicadores.map(ind => ({
+                label: indicadorLabels[ind],
+                data: vendedoresKeys.map(v => dados[v][ind]),
+                backgroundColor: indicadorCores[ind],
+                borderRadius: 8
+            }));
+
+            vendedorChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: vendedoresKeys.map(v => nomeVendedores[v]), datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#a1a1aa', font: { family: 'Sora' } }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#a1a1aa', font: { family: 'Sora' } } },
+                        y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa', font: { family: 'Space Mono' } } }
+                    }
+                }
+            });
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        let periodoSelect, vendedorSelect, indicadorSelect;
+
+        function updateAll() {
+            renderKPIs();
+            renderTable();
+            renderFunnel();
+            renderConversionRates();
+            renderRanking();
+            renderAproveitamentoTable();
+            renderWeeklyChart();
+            renderVendedorChart();
+        }
+
+        periodoSelect = setupMultiSelect('periodoContainer', 'periodoTrigger', 'periodoDropdown', 'periodo_all', updateAll);
+        vendedorSelect = setupMultiSelect('vendedorContainer', 'vendedorTrigger', 'vendedorDropdown', 'vendedor_all', updateAll);
+        indicadorSelect = setupMultiSelect('indicadorContainer', 'indicadorTrigger', 'indicadorDropdown', 'indicador_all', updateAll);
+
+        // Atualizar campo de meta com valor carregado
+        document.getElementById('inputMeta').value = META_EQUIPE;
+        
+        // Inicializar dashboard com dados (carregados ou padrão)
+        renderMetas();
+        updateAll();
+        
+        console.log('Dashboard inicializado. Dados carregados:', dadosForamCarregados ? 'do localStorage' : 'padrão');
+
+        // ===== FUNÇÃO DE TROCA DE EQUIPE =====
+        function trocarEquipe(equipe) {
+            if (equipe === 'geral') {
+                // Modo geral - somar todas as equipes
+                equipeAtual = 'geral';
+                document.getElementById('tituloEquipe').textContent = 'Todas as Equipes';
+                
+                // Calcular totais de todas as equipes
+                const vendedoresList = [];
+                const totaisGeral = {};
+                const semanasGeral = {
+                    semana1: { periodo: "Semana 1", vendedores: {} },
+                    semana2: { periodo: "Semana 2", vendedores: {} },
+                    semana3: { periodo: "Semana 3", vendedores: {} },
+                    semana4: { periodo: "Semana 4", vendedores: {} }
+                };
+                
+                // Iterar por todas as equipes
+                Object.keys(equipesConfig).forEach(eq => {
+                    const config = equipesConfig[eq];
+                    const dados = dadosPorEquipe[eq];
+                    
+                    config.vendedores.forEach(v => {
+                        const nomeCompleto = `${config.nomeVendedores[v]} (${config.nome.replace('Equipe ', '')})`;
+                        const keyUnica = `${eq}_${v}`;
+                        vendedoresList.push({ key: keyUnica, nome: nomeCompleto });
+                        
+                        // Inicializar
+                        totaisGeral[keyUnica] = criarVendedorVazio();
+                        ['semana1', 'semana2', 'semana3', 'semana4'].forEach(s => {
+                            semanasGeral[s].vendedores[keyUnica] = criarVendedorVazio();
+                        });
+                        
+                        // Somar dados de todos os meses
+                        Object.keys(dados).forEach(mes => {
+                            const dadosMes = dados[mes];
+                            if (dadosMes?.mensal?.[v]) {
+                                const mensal = dadosMes.mensal[v];
+                                totaisGeral[keyUnica].anuncios += mensal.anuncios || 0;
+                                totaisGeral[keyUnica].numeros += mensal.numeros || 0;
+                                totaisGeral[keyUnica].discadas += mensal.discadas || 0;
+                                totaisGeral[keyUnica].atendidas += mensal.atendidas || 0;
+                                totaisGeral[keyUnica].agendamentos += mensal.agendamentos || 0;
+                                totaisGeral[keyUnica].visitas += mensal.visitas || 0;
+                                totaisGeral[keyUnica].fechamentos += mensal.fechamentos || 0;
+                                totaisGeral[keyUnica].producao += mensal.producao || 0;
+                            }
+                        });
+                    });
+                });
+                
+                // Atualizar nomes de vendedores
+                nomeVendedores = {};
+                vendedoresList.forEach(v => {
+                    nomeVendedores[v.key] = v.nome;
+                });
+                
+                dadosMensais = totaisGeral;
+                dadosSemanas = semanasGeral;
+                
+                atualizarFiltroVendedores();
+                mostrarNotificacao('📊 Visualizando todas as equipes');
+            } else {
+                // Modo equipe específica
+                equipeAtual = equipe;
+                dadosPorMes = dadosPorEquipe[equipe];
+                nomeVendedores = equipesConfig[equipe].nomeVendedores;
+                
+                document.getElementById('tituloEquipe').textContent = equipesConfig[equipe].nome;
+                
+                // Recarregar dados do mês atual
+                trocarMesAno(mesAtual);
+                atualizarFiltroVendedores();
+                mostrarNotificacao(`🏢 ${equipesConfig[equipe].nome} selecionada`);
+            }
+            
+            renderMetas();
+            updateAll();
+        }
+        
+        // Atualizar filtro de vendedores dinamicamente
+        function atualizarFiltroVendedores() {
+            const dropdown = document.getElementById('vendedorDropdown');
+            const vendedores = Object.keys(nomeVendedores);
+            
+            let html = `
+                <div class="multi-select-option">
+                    <input type="checkbox" id="vendedor_all" value="all" checked>
+                    <label for="vendedor_all">Selecionar Todos</label>
+                </div>
+                <div class="select-all-divider"></div>
+            `;
+            
+            vendedores.forEach(v => {
+                html += `
+                    <div class="multi-select-option">
+                        <input type="checkbox" id="vendedor_${v}" value="${v}" checked>
+                        <label for="vendedor_${v}">${nomeVendedores[v]}</label>
+                    </div>
+                `;
+            });
+            
+            dropdown.innerHTML = html;
+            
+            // Reconfigurar o multi-select
+            vendedorSelect = setupMultiSelect('vendedorContainer', 'vendedorTrigger', 'vendedorDropdown', 'vendedor_all', updateAll);
+        }
+
+        // ===== FUNÇÃO DE TROCA DE MÊS/ANO =====
+        const nomeMeses = {
+            '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+            '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+            '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+        };
+
+        function trocarMesAno(valor) {
+            if (equipeAtual === 'geral') {
+                // Se estiver no modo geral, recarregar
+                trocarEquipe('geral');
+                return;
+            }
+            
+            if (valor === 'anual') {
+                // Modo anual - somar todos os meses da equipe
+                mesAtual = 'anual';
+                
+                const vendedores = equipesConfig[equipeAtual].vendedores;
+                const totaisAnuais = {};
+                const semanasAnuais = {
+                    semana1: { periodo: "Semana 1", vendedores: {} },
+                    semana2: { periodo: "Semana 2", vendedores: {} },
+                    semana3: { periodo: "Semana 3", vendedores: {} },
+                    semana4: { periodo: "Semana 4", vendedores: {} }
+                };
+                
+                vendedores.forEach(v => {
+                    totaisAnuais[v] = criarVendedorVazio();
+                    ['semana1', 'semana2', 'semana3', 'semana4'].forEach(s => {
+                        semanasAnuais[s].vendedores[v] = criarVendedorVazio();
+                    });
+                });
+                
+                // Somar dados de todos os meses
+                Object.keys(dadosPorMes).forEach(mes => {
+                    const dadosMes = dadosPorMes[mes];
+                    
+                    // Somar mensais
+                    vendedores.forEach(vendedor => {
+                        if (dadosMes?.mensal?.[vendedor]) {
+                            const mensal = dadosMes.mensal[vendedor];
+                            totaisAnuais[vendedor].anuncios += mensal.anuncios || 0;
+                            totaisAnuais[vendedor].numeros += mensal.numeros || 0;
+                            totaisAnuais[vendedor].discadas += mensal.discadas || 0;
+                            totaisAnuais[vendedor].atendidas += mensal.atendidas || 0;
+                            totaisAnuais[vendedor].agendamentos += mensal.agendamentos || 0;
+                            totaisAnuais[vendedor].visitas += mensal.visitas || 0;
+                            totaisAnuais[vendedor].fechamentos += mensal.fechamentos || 0;
+                            totaisAnuais[vendedor].producao += mensal.producao || 0;
+                        }
+                    });
+                    
+                    // Somar semanas
+                    ['semana1', 'semana2', 'semana3', 'semana4'].forEach(semana => {
+                        if (dadosMes?.semanas?.[semana]) {
+                            vendedores.forEach(vendedor => {
+                                const semanal = dadosMes.semanas[semana].vendedores?.[vendedor];
+                                if (semanal) {
+                                    semanasAnuais[semana].vendedores[vendedor].anuncios += semanal.anuncios || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].numeros += semanal.numeros || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].discadas += semanal.discadas || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].atendidas += semanal.atendidas || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].agendamentos += semanal.agendamentos || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].visitas += semanal.visitas || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].fechamentos += semanal.fechamentos || 0;
+                                    semanasAnuais[semana].vendedores[vendedor].producao += semanal.producao || 0;
+                                }
+                            });
+                        }
+                    });
+                });
+                
+                dadosMensais = totaisAnuais;
+                dadosSemanas = semanasAnuais;
+                
+                mostrarNotificacao('📊 Visualizando dados anuais de 2025');
+            } else {
+                // Modo mensal
+                mesAtual = valor;
+                
+                // Criar mês se não existir
+                if (!dadosPorMes[valor]) {
+                    const [ano, mes] = valor.split('-');
+                    dadosPorMes[valor] = {
+                        nome: `${nomeMeses[mes]} ${ano}`,
+                        ...criarMesVazio(equipeAtual)
+                    };
+                    mostrarNotificacao(`📅 ${nomeMeses[mes]} ${ano} criado - Importe os dados`);
+                } else {
+                    mostrarNotificacao(`📅 Carregado: ${dadosPorMes[valor].nome}`);
+                }
+                
+                // Atualizar referências
+                dadosSemanas = dadosPorMes[valor].semanas;
+                dadosMensais = dadosPorMes[valor].mensal;
+            }
+            
+            // Atualizar dashboard
+            renderMetas();
+            updateAll();
+        }
+
+        // Event listener para o seletor de mês/ano
+        document.getElementById('seletorMesAno').addEventListener('change', (e) => {
+            trocarMesAno(e.target.value);
+        });
+
+        // Event listener para o seletor de equipe
+        document.getElementById('seletorEquipe').addEventListener('change', (e) => {
+            trocarEquipe(e.target.value);
+        });
+
+        // ===== INTEGRAÇÃO GOOGLE SHEETS =====
+        async function carregarDadosGoogleSheets() {
+            if (!GOOGLE_SHEETS_CSV_URL) {
+                console.log('Google Sheets URL não configurada. Usando dados locais.');
+                return false;
+            }
+
+            try {
+                console.log('Buscando dados de:', GOOGLE_SHEETS_CSV_URL);
+                
+                const response = await fetch(GOOGLE_SHEETS_CSV_URL);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const csv = await response.text();
+                
+                if (!csv || csv.length < 10) {
+                    throw new Error('CSV vazio ou inválido');
+                }
+                
+                console.log('CSV recebido:', csv.substring(0, 500));
+                
+                // Processar dados mensais
+                processarDadosMensais(csv);
+
+                // Atualizar dashboard
+                renderMetas();
+                updateAll();
+
+                console.log('Dados atualizados do Google Sheets!');
+                mostrarNotificacao('✓ Dados atualizados!');
+                atualizarIndicadorStatus(true);
+                return true;
+            } catch (error) {
+                console.error('Erro ao carregar dados do Google Sheets:', error);
+                console.error('Detalhes:', error.message);
+                mostrarNotificacao('✗ Erro: ' + error.message, true);
+                atualizarIndicadorStatus(false);
+                return false;
+            }
+        }
+        
+        function atualizarIndicadorStatus(online) {
+            const statusEl = document.getElementById('statusIndicator');
+            if (statusEl) {
+                statusEl.innerHTML = online 
+                    ? '🟢 Conectado ao Google Sheets'
+                    : '🔴 Offline - Usando dados locais';
+                statusEl.style.color = online ? '#22c55e' : '#ef4444';
+            }
+        }
+
+        function parseCSV(csv) {
+            // Limpar possíveis caracteres BOM e espaços extras
+            csv = csv.replace(/^\uFEFF/, '').trim();
+            
+            const lines = csv.split(/\r?\n/).filter(line => line.trim());
+            if (lines.length === 0) return [];
+            
+            // Parser mais robusto que lida com vírgulas dentro de aspas
+            const parseLine = (line) => {
+                const result = [];
+                let current = '';
+                let inQuotes = false;
+                
+                for (let i = 0; i < line.length; i++) {
+                    const char = line[i];
+                    
+                    if (char === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (char === ',' && !inQuotes) {
+                        result.push(current.trim().replace(/^"|"$/g, ''));
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                result.push(current.trim().replace(/^"|"$/g, ''));
+                return result;
+            };
+            
+            const headers = parseLine(lines[0]);
+            console.log('Headers encontrados:', headers);
+            
+            const data = [];
+            for (let i = 1; i < lines.length; i++) {
+                const values = parseLine(lines[i]);
+                const row = {};
+                headers.forEach((header, idx) => {
+                    row[header] = values[idx] || '';
+                });
+                data.push(row);
+            }
+            
+            console.log('Dados parseados:', data);
+            return data;
+        }
+
+        function processarDadosSemanais(csv) {
+            const data = parseCSV(csv);
+            
+            // Resetar dados semanais
+            Object.keys(dadosSemanas).forEach(semana => {
+                Object.keys(dadosSemanas[semana].vendedores).forEach(vendedor => {
+                    dadosSemanas[semana].vendedores[vendedor] = {
+                        anuncios: 0, numeros: 0, discadas: 0, atendidas: 0,
+                        agendamentos: 0, visitas: 0, fechamentos: 0, producao: 0
+                    };
+                });
+            });
+
+            // Mapear semanas
+            const semanaMap = {
+                'Semana 1': 'semana1',
+                'Semana 2': 'semana2',
+                'Semana 3': 'semana3',
+                'Semana 4': 'semana4'
+            };
+
+            data.forEach(row => {
+                const semanaKey = semanaMap[row['Semana']];
+                const vendedorKey = row['Vendedor']?.toLowerCase();
+                
+                if (semanaKey && vendedorKey && dadosSemanas[semanaKey]?.vendedores[vendedorKey]) {
+                    dadosSemanas[semanaKey].vendedores[vendedorKey] = {
+                        anuncios: parseInt(row['Anúncios']) || 0,
+                        numeros: parseInt(row['Números']) || 0,
+                        discadas: parseInt(row['Discadas']) || 0,
+                        atendidas: parseInt(row['Atendidas']) || 0,
+                        agendamentos: parseInt(row['Agendamentos']) || 0,
+                        visitas: parseInt(row['Visitas']) || 0,
+                        fechamentos: parseInt(row['Fechamentos']) || 0,
+                        producao: parseFloat(row['Produção']?.replace(/[R$\s.]/g, '').replace(',', '.')) || 0
+                    };
+                }
+            });
+        }
+
+        function processarDadosMensais(csv) {
+            const data = parseCSV(csv);
+            
+            data.forEach(row => {
+                const vendedorRaw = row['Vendedor'] || Object.values(row)[0];
+                const vendedorKey = vendedorRaw?.toLowerCase()?.trim();
+                
+                // Ignorar linha de TOTAL
+                if (vendedorKey === 'total' || !vendedorKey) return;
+                
+                if (dadosMensais[vendedorKey]) {
+                    // Função para parsear números (remove R$, pontos de milhar, e converte vírgula)
+                    const parseNum = (val) => {
+                        if (!val) return 0;
+                        const cleaned = val.toString().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
+                        return parseFloat(cleaned) || parseInt(cleaned) || 0;
+                    };
+                    
+                    dadosMensais[vendedorKey] = {
+                        anuncios: parseNum(row['Anúncios'] || Object.values(row)[1]),
+                        numeros: parseNum(row['Números'] || Object.values(row)[2]),
+                        discadas: parseNum(row['Discadas'] || Object.values(row)[3]),
+                        atendidas: parseNum(row['Atendidas'] || Object.values(row)[4]),
+                        agendamentos: parseNum(row['Agendamentos'] || Object.values(row)[5]),
+                        visitas: parseNum(row['Visitas'] || Object.values(row)[6]),
+                        fechamentos: parseNum(row['Fechamentos'] || Object.values(row)[7]),
+                        producao: parseNum(row['Produção'] || Object.values(row)[8])
+                    };
+                }
+            });
+        }
+
+        function processarConfiguracoes(csv) {
+            const data = parseCSV(csv);
+            
+            data.forEach(row => {
+                const label = Object.values(row)[0];
+                const value = Object.values(row)[1];
+                
+                if (label?.includes('Meta da Equipe')) {
+                    META_EQUIPE = parseFloat(value?.replace(/[R$\s.]/g, '').replace(',', '.')) || 1500000;
+                    META_INDIVIDUAL = META_EQUIPE / 4;
+                }
+            });
+        }
+
+        function mostrarNotificacao(mensagem, isError = false) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: ${isError ? '#ef4444' : '#22c55e'};
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                z-index: 10000;
+                animation: fadeInUp 0.3s ease;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            `;
+            notif.textContent = mensagem;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                notif.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+        }
+
+        // Carregar dados iniciais e configurar atualização automática
+        if (GOOGLE_SHEETS_CSV_URL) {
+            // Indicador de conexão
+            const indicator = document.createElement('div');
+            indicator.innerHTML = `
+                <div style="position: fixed; bottom: 20px; left: 20px; background: #1a1a24; border: 1px solid #27272a; padding: 10px 16px; border-radius: 8px; font-size: 12px; z-index: 10000; display: flex; flex-direction: column; gap: 4px;">
+                    <span id="statusIndicator" style="color: #fbbf24;">🟡 Conectando...</span>
+                    <span style="color: #71717a;">🔄 Atualiza a cada ${ATUALIZAR_A_CADA_SEGUNDOS}s</span>
+                </div>
+            `;
+            document.body.appendChild(indicator);
+            
+            // Carregar dados
+            carregarDadosGoogleSheets();
+            setInterval(carregarDadosGoogleSheets, ATUALIZAR_A_CADA_SEGUNDOS * 1000);
+        }
+
+        // ===== FUNÇÕES DE UPLOAD DE PLANILHA =====
+        
+        // Função para atualizar metas
+        function atualizarMetas() {
+            const novaMeta = parseFloat(document.getElementById('inputMeta').value) || 1500000;
+            META_EQUIPE = novaMeta;
+            
+            renderMetas();
+            updateAll();
+            
+            // SALVAR META NO LOCALSTORAGE
+            salvarDados();
+            
+            mostrarNotificacao('✓ Meta atualizada!');
+        }
+        
+        // Event listeners para metas
+        document.getElementById('btnAtualizarMetas').addEventListener('click', atualizarMetas);
+        
+        document.getElementById('inputMeta').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                atualizarMetas();
+            }
+        });
+        
+        // Botão limpar dados
+        document.getElementById('btnLimparDados').addEventListener('click', () => {
+            if (confirm('Tem certeza que deseja limpar todos os dados salvos? Esta ação não pode ser desfeita.')) {
+                limparDadosSalvos();
+            }
+        });
+        
+        // ===== UPLOAD DE PLANILHA =====
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadStatus = document.getElementById('uploadStatus');
+        
+        // Clique na área de upload
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processarArquivo(files[0]);
+            }
+        });
+        
+        // Seleção de arquivo
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                processarArquivo(e.target.files[0]);
+            }
+        });
+        
+        // Processar arquivo
+        async function processarArquivo(file) {
+            const fileName = file.name.toLowerCase();
+            const equipeUpload = document.getElementById('selectEquipeUpload').value;
+            const mesUpload = document.getElementById('seletorMesAno').value;
+            
+            showUploadStatus('loading', `Processando ${file.name} para ${equipesConfig[equipeUpload].nome}...`);
+            
+            try {
+                let dados;
+                
+                if (fileName.endsWith('.csv')) {
+                    dados = await processarCSV(file);
+                } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                    dados = await processarExcel(file);
+                } else {
+                    throw new Error('Formato de arquivo não suportado. Use .xlsx, .xls ou .csv');
+                }
+                
+                if (dados && Object.keys(dados).length > 0) {
+                    // Verificar se está no modo anual
+                    if (mesUpload === 'anual') {
+                        showUploadStatus('error', '⚠️ Selecione um mês específico antes de importar os dados');
+                        return;
+                    }
+                    
+                    // Garantir que a estrutura existe para a equipe
+                    if (!dadosPorEquipe[equipeUpload]) {
+                        dadosPorEquipe[equipeUpload] = {};
+                    }
+                    
+                    // Criar mês se não existir para a equipe
+                    if (!dadosPorEquipe[equipeUpload][mesUpload]) {
+                        const [ano, mes] = mesUpload.split('-');
+                        dadosPorEquipe[equipeUpload][mesUpload] = {
+                            nome: `${nomeMeses[mes]} ${ano}`,
+                            ...criarMesVazio(equipeUpload)
+                        };
+                    }
+                    
+                    // Atualizar dados mensais da equipe selecionada
+                    Object.keys(dados).forEach(vendedor => {
+                        if (dadosPorEquipe[equipeUpload][mesUpload].mensal[vendedor]) {
+                            dadosPorEquipe[equipeUpload][mesUpload].mensal[vendedor] = { 
+                                ...dadosPorEquipe[equipeUpload][mesUpload].mensal[vendedor], 
+                                ...dados[vendedor] 
+                            };
+                        } else {
+                            // Vendedor não existe, criar
+                            dadosPorEquipe[equipeUpload][mesUpload].mensal[vendedor] = dados[vendedor];
+                            
+                            // Adicionar ao config se não existir
+                            if (!equipesConfig[equipeUpload].vendedores.includes(vendedor)) {
+                                equipesConfig[equipeUpload].vendedores.push(vendedor);
+                                equipesConfig[equipeUpload].nomeVendedores[vendedor] = dados[vendedor].nome || vendedor.charAt(0).toUpperCase() + vendedor.slice(1);
+                            }
+                        }
+                    });
+                    
+                    // Se a equipe atual for a mesma do upload, atualizar referências
+                    if (equipeAtual === equipeUpload) {
+                        dadosPorMes = dadosPorEquipe[equipeUpload];
+                        if (mesAtual === mesUpload) {
+                            dadosMensais = dadosPorMes[mesUpload].mensal;
+                            dadosSemanas = dadosPorMes[mesUpload].semanas;
+                        }
+                        nomeVendedores = equipesConfig[equipeUpload].nomeVendedores;
+                        atualizarFiltroVendedores();
+                    }
+                    
+                    // Atualizar dashboard
+                    renderMetas();
+                    updateAll();
+                    
+                    // SALVAR DADOS NO LOCALSTORAGE
+                    salvarDados();
+                    
+                    const nomeEquipe = equipesConfig[equipeUpload].nome;
+                    const vendedoresAtualizados = Object.keys(dados).length;
+                    showUploadStatus('success', `✓ Dados importados para ${nomeEquipe}! ${vendedoresAtualizados} vendedor(es) atualizados.`);
+                    mostrarNotificacao(`✓ Planilha importada para ${nomeEquipe}!`);
+                    
+                    // Scroll para o topo
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error('Nenhum dado válido encontrado na planilha');
+                }
+            } catch (error) {
+                console.error('Erro ao processar arquivo:', error);
+                showUploadStatus('error', `✗ Erro: ${error.message}`);
+            }
+            
+            // Limpar input
+            fileInput.value = '';
+        }
+        
+        // Processar CSV
+        function processarCSV(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const csv = e.target.result;
+                        const dados = parseCSVData(csv);
+                        resolve(dados);
+                    } catch (error) {
+                        reject(error);
+                    }
+                };
+                reader.onerror = () => reject(new Error('Erro ao ler arquivo'));
+                reader.readAsText(file);
+            });
+        }
+        
+        // Processar Excel
+        function processarExcel(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    try {
+                        // Carregar SheetJS se não estiver carregado
+                        if (typeof XLSX === 'undefined') {
+                            await carregarSheetJS();
+                        }
+                        
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                        const csv = XLSX.utils.sheet_to_csv(firstSheet);
+                        const dados = parseCSVData(csv);
+                        resolve(dados);
+                    } catch (error) {
+                        reject(error);
+                    }
+                };
+                reader.onerror = () => reject(new Error('Erro ao ler arquivo'));
+                reader.readAsArrayBuffer(file);
+            });
+        }
+        
+        // Carregar SheetJS dinamicamente
+        function carregarSheetJS() {
+            return new Promise((resolve, reject) => {
+                if (typeof XLSX !== 'undefined') {
+                    resolve();
+                    return;
+                }
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+                script.onload = resolve;
+                script.onerror = () => reject(new Error('Erro ao carregar biblioteca de Excel'));
+                document.head.appendChild(script);
+            });
+        }
+        
+        // Parse CSV data - Reconhece múltiplos formatos de planilha
+        function parseCSVData(csv) {
+            const lines = csv.split(/\r?\n/).filter(line => line.trim());
+            const dados = {};
+            
+            // Lista de palavras que são métricas/indicadores e NÃO vendedores
+            const metricasIgnorar = [
+                'anuncio', 'anúncio', 'anuncios', 'anúncios', 'anun',
+                'ligacao', 'ligação', 'ligacoes', 'ligações', 'lig',
+                'agendamento', 'agendamentos', 'agen', 'agendam',
+                'visita', 'visitas',
+                'fechamento', 'fechamentos', 'fec',
+                'retorno', 'retornos', 'ret',
+                'numero', 'número', 'numeros', 'números', 'num',
+                'producao', 'produção', 'prod',
+                'vendas', 'venda',
+                'discadas', 'discada',
+                'atendidas', 'atendida',
+                'nome', 'total', 'equipe', 'meta',
+                'semana', 'mes', 'mês', 'novembro', 'dezembro', 'janeiro',
+                's', 't', 'q', // Dias da semana abreviados
+                'vendedor', 'vendedores'
+            ];
+            
+            // Função para verificar se é uma métrica
+            function isMetrica(nome) {
+                if (!nome) return true;
+                const nomeLower = nome.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return metricasIgnorar.some(m => nomeLower === m || nomeLower.startsWith(m + ' ') || nomeLower.endsWith('.' + m));
+            }
+            
+            // Detectar formato da planilha
+            const csvLower = csv.toLowerCase();
+            
+            // Formato com "TOTAL MENSAL" - detectar colunas pelo cabeçalho
+            if (csvLower.includes('total mensal')) {
+                console.log('Detectado formato: Planilha com TOTAL MENSAL');
+                
+                let inTotalSection = false;
+                let colunas = {}; // Mapear índice das colunas
+                
+                lines.forEach((line) => {
+                    const lineLower = line.toLowerCase();
+                    
+                    // Encontrar seção TOTAL MENSAL
+                    if (lineLower.includes('total mensal')) {
+                        inTotalSection = true;
+                        return;
+                    }
+                    
+                    // Detectar cabeçalho e mapear colunas
+                    if (inTotalSection && lineLower.includes('nome') && (lineLower.includes('anúncio') || lineLower.includes('anuncio'))) {
+                        const cols = parseCSVLine(line);
+                        cols.forEach((col, idx) => {
+                            const colLower = col.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                            if (colLower === 'nome') colunas.nome = idx;
+                            else if (colLower.includes('anuncio') || colLower.includes('anun')) colunas.anuncios = idx;
+                            else if (colLower.includes('numero') || colLower === 'num') colunas.numeros = idx;
+                            else if (colLower.includes('discada')) colunas.discadas = idx;
+                            else if (colLower.includes('atendida')) colunas.atendidas = idx;
+                            else if (colLower.includes('agend') || colLower.includes('agen')) colunas.agendamentos = idx;
+                            else if (colLower.includes('visita')) colunas.visitas = idx;
+                            else if (colLower.includes('fechamento') || colLower.includes('fec')) colunas.fechamentos = idx;
+                            else if (colLower.includes('retorno') || colLower === 'ret') colunas.retornos = idx;
+                            else if (colLower.includes('ligaca') || colLower === 'lig') colunas.ligacao = idx;
+                            else if (colLower.includes('produca') || colLower.includes('prod')) colunas.producao = idx;
+                        });
+                        console.log('Colunas detectadas:', colunas);
+                        return;
+                    }
+                    
+                    // Pular linha de TOTAL EQUIPE
+                    if (lineLower.includes('total equipe') || lineLower.startsWith('total,') || lineLower.startsWith('total ')) {
+                        return;
+                    }
+                    
+                    if (inTotalSection && Object.keys(colunas).length > 0) {
+                        const cols = parseCSVLine(line);
+                        if (cols.length < 2) return;
+                        
+                        const nomeIdx = colunas.nome !== undefined ? colunas.nome : 0;
+                        const vendedorNome = cols[nomeIdx]?.trim();
+                        if (!vendedorNome) return;
+                        
+                        // Pular se for uma métrica
+                        if (isMetrica(vendedorNome)) return;
+                        
+                        // Pular vendedores placeholder vazios
+                        if (vendedorNome.toLowerCase().includes('vendedor 6') || 
+                            vendedorNome.toLowerCase().includes('vendedor 7') || 
+                            vendedorNome.toLowerCase().includes('vendedor 8')) {
+                            return;
+                        }
+                        
+                        const vendedorKey = vendedorNome.toLowerCase().replace(/\s+/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                        
+                        // Extrair valores usando mapeamento de colunas
+                        const anuncios = parseNumero(cols[colunas.anuncios]);
+                        const numeros = parseNumero(cols[colunas.numeros]);
+                        const discadas = parseNumero(cols[colunas.discadas] !== undefined ? cols[colunas.discadas] : cols[colunas.ligacao]);
+                        const atendidas = parseNumero(cols[colunas.atendidas]);
+                        const agendamentos = parseNumero(cols[colunas.agendamentos]);
+                        const visitas = parseNumero(cols[colunas.visitas]);
+                        const fechamentos = parseNumero(cols[colunas.fechamentos]);
+                        const producao = parseNumero(cols[colunas.producao]);
+                        
+                        // Verificar se tem algum dado
+                        if (anuncios > 0 || numeros > 0 || discadas > 0 || producao > 0) {
+                            dados[vendedorKey] = {
+                                anuncios: anuncios,
+                                numeros: numeros,
+                                discadas: discadas,
+                                atendidas: atendidas || Math.round(discadas * 0.3),
+                                agendamentos: agendamentos,
+                                visitas: visitas,
+                                fechamentos: fechamentos,
+                                producao: producao,
+                                nome: vendedorNome
+                            };
+                            console.log(`Vendedor ${vendedorNome}:`, dados[vendedorKey]);
+                        }
+                    }
+                });
+                
+                return dados;
+            }
+            
+            // Formato 1: Planilha padrão (Equipe Petrolina)
+            // Colunas: Vendedor, Anúncios, Números, Discadas, Atendidas, Agendamentos, Visitas, Fechamentos, Produção
+            console.log('Detectado formato: Planilha padrão');
+            
+            lines.forEach((line, index) => {
+                const lineLower = line.toLowerCase();
+                
+                // Pular cabeçalho se houver
+                if (index === 0 && (lineLower.includes('vendedor') || lineLower.includes('anúncio') || lineLower.includes('nome'))) {
+                    return;
+                }
+                
+                // Pular linha de TOTAL
+                if (lineLower.includes('total')) {
+                    return;
+                }
+                
+                const cols = parseCSVLine(line);
+                if (cols.length < 2) return;
+                
+                const vendedorNome = cols[0].trim();
+                if (!vendedorNome) return;
+                
+                // Pular se for uma métrica
+                if (isMetrica(vendedorNome)) return;
+                
+                const vendedorKey = vendedorNome.toLowerCase().replace(/\s+/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                
+                // Verificar se tem dados válidos
+                const anuncios = parseNumero(cols[1]);
+                const numeros = parseNumero(cols[2]);
+                const producao = parseNumero(cols[8]) || parseNumero(cols[7]) || 0;
+                
+                if (anuncios > 0 || numeros > 0 || producao > 0) {
+                    dados[vendedorKey] = {
+                        anuncios: anuncios,
+                        numeros: numeros,
+                        discadas: parseNumero(cols[3]),
+                        atendidas: parseNumero(cols[4]),
+                        agendamentos: parseNumero(cols[5]),
+                        visitas: parseNumero(cols[6]),
+                        fechamentos: parseNumero(cols[7]),
+                        producao: parseNumero(cols[8]),
+                        nome: vendedorNome
+                    };
+                }
+            });
+            
+            return dados;
+        }
+        
+        // Parse linha CSV considerando vírgulas em valores
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if ((char === ',' || char === ';') && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+            
+            return result;
+        }
+        
+        // Parse número (lida com formato brasileiro)
+        function parseNumero(str) {
+            if (!str) return 0;
+            // Remover R$, espaços, e converter formato brasileiro
+            let num = str.toString()
+                .replace(/R\$\s*/gi, '')
+                .replace(/\s/g, '')
+                .replace(/\./g, '')  // Remover pontos de milhar
+                .replace(',', '.');   // Converter vírgula decimal para ponto
+            return parseFloat(num) || 0;
+        }
+        
+        // Mostrar status do upload
+        function showUploadStatus(type, message) {
+            uploadStatus.style.display = 'block';
+            
+            if (type === 'loading') {
+                uploadStatus.style.background = 'rgba(251, 191, 36, 0.1)';
+                uploadStatus.style.border = '1px solid rgba(251, 191, 36, 0.3)';
+                uploadStatus.innerHTML = `<p style="color: #fbbf24; margin: 0;">⏳ ${message}</p>`;
+            } else if (type === 'success') {
+                uploadStatus.style.background = 'rgba(34, 197, 94, 0.1)';
+                uploadStatus.style.border = '1px solid rgba(34, 197, 94, 0.3)';
+                uploadStatus.innerHTML = `<p style="color: #22c55e; margin: 0;">${message}</p>`;
+            } else if (type === 'error') {
+                uploadStatus.style.background = 'rgba(239, 68, 68, 0.1)';
+                uploadStatus.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                uploadStatus.innerHTML = `<p style="color: #ef4444; margin: 0;">${message}</p>`;
+            }
+        }
+
+        function mostrarNotificacao(mensagem, isError = false) {
+            // Remover notificações anteriores
+            document.querySelectorAll('.notificacao-temp').forEach(n => n.remove());
+            
+            const notif = document.createElement('div');
+            notif.className = 'notificacao-temp';
+            notif.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: ${isError ? '#ef4444' : '#22c55e'};
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                z-index: 10000;
+                animation: fadeInUp 0.3s ease;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            `;
+            notif.textContent = mensagem;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                notif.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
